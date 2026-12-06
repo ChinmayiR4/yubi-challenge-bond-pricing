@@ -1,0 +1,10 @@
+{
+  "bonds": [
+    {"id": "JSON_SEMI", "issue_date": "2023-04-01", "maturity_date": "2033-04-01", "coupon_rate": 0.0675,
+     "frequency": 2, "day_count": "30/360 US", "trade_date": "2026-12-04", "settlement_days": 1, "yield": 0.0702},
+    {"id": "JSON_PRESET_PRICE", "preset": "IN_CORP", "issue_date": "2024-09-27", "maturity_date": "2029-09-27",
+     "coupon_rate": 0.0849, "calendar": "IN_FIXED_SAMPLE", "settlement_date": "2026-12-08", "clean_price": 100.85},
+    {"id": "JSON_ZERO_Q", "issue_date": "2026-03-31", "maturity_date": "2029-03-31", "coupon_rate": 0,
+     "frequency": 4, "day_count": "ACT/360", "settlement_date": "2026-12-08", "yield": 0.061}
+  ]
+}
