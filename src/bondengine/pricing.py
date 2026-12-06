@@ -30,7 +30,7 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import Callable
 
-from .bond import Bond, BondValidationError
+from .bond import Bond, BondValidationError, SolverError
 from .daycount import THIRTY_360_FAMILY, day_count_days, year_fraction
 from .solver import SolveResult, newton_then_brent
 
@@ -184,6 +184,11 @@ def yield_from_price(bond: Bond, settlement: date, clean_price, num: Callable = 
     """Yield (compounded f times a year) that reproduces the given clean price."""
     with decimal.localcontext(_ctx()):
         view = cashflow_view(bond, settlement)
+        if view.periods_remaining == 1 and view.w == 0:
+            # e.g. 30/360 settle on the 30th, maturity on the 31st: zero discount time,
+            # so every yield gives the same price and the yield is not identifiable.
+            raise SolverError(f"bond {bond.bond_id!r}: yield undefined at {settlement}: zero day-count "
+                              "time to the final cash flow, price does not depend on yield")
         target = num(clean_price) + _to(num, view.accrued)
         if target <= 0:
             raise BondValidationError(f"dirty price implied by clean {clean_price} is not positive")
