@@ -27,7 +27,7 @@ class BondValidationError(BondEngineError, ValueError):
     """The term sheet or pricing request is inconsistent or incomplete."""
 
 
-class SettlementError(BondEngineError, ValueError):
+class SettlementError(BondValidationError):
     """Settlement date is outside the bond's life."""
 
 
