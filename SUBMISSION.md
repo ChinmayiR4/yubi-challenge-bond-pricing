@@ -1,7 +1,11 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
+
 **Candidate Name:** Chinmayi Rajani
+
 **Institution & Roll Identifier:** VIT-AP | 23BCE7222
+
 **GitHub Repository Link:** https://github.com/ChinmayiR4/yubi-challenge-bond-pricing
+
 **Target Commit Hash:** f8a5da23df7770c61373d1465c440773dcc3849d
 
 ## 1. Problem Definition
