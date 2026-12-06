@@ -154,4 +154,7 @@ shared VM vary by about 10%.
 ## Notes
 
 - Python 3.13 instead of the 3.12 in decision D1: the container pins the exact interpreter the suite was run on.
+- Determinism: the reference engine is exact (rational dates, 50-digit Decimal), so it gives identical output on
+  any machine. The fast engine is byte-identical run to run on the same image and CPU; across CPU types NumPy's
+  `exp` may differ in the last bit, which the 6-decimal output rounding absorbs except at exact rounding ties.
 - `AI_AUDIT_LOG.md` records every flaw found in AI-generated code during the build.
