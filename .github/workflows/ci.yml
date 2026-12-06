@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Test suite (Python 3.13, pinned lockfile)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned dependencies
+        run: pip install --no-deps -r requirements.lock
+      - name: Run tests (warnings are errors)
+        env:
+          PYTHONPATH: src
+          PYTHONHASHSEED: "0"
+        run: python -W error -m pytest -q -p no:cacheprovider
+
+  docker-run:
+    name: Clean-machine `make run` (Docker build + full pipeline, must finish < 3 min)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: make run, timed
+        run: |
+          start=$(date +%s)
+          make run
+          elapsed=$(( $(date +%s) - start ))
+          echo "make run took ${elapsed}s (limit 180s)"
+          echo "### make run: ${elapsed}s (limit 180s)" >> "$GITHUB_STEP_SUMMARY"
+          test "$elapsed" -le 180
+      - name: Check outputs exist and engines agree
+        run: |
+          ls -l out
+          for f in results_reference.csv results_fast.csv results_json.csv elasticity.json bench_quick.json; do
+            test -s "out/$f" || { echo "missing out/$f"; exit 1; }
+          done
+          cmp out/results_reference.csv out/results_fast.csv

@@ -151,6 +151,12 @@ Vectorized vs naive Python loop on 100k bonds: 83x. Yield solving: reference New
 bonds/s on 1M bonds, 5.4 mean iterations, max round-trip error 1.3e-13. Repeated runs on this
 shared VM vary by about 10%.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push: the full test suite with warnings as errors, and a
+clean-machine `make run` (Docker build from the pinned image and lockfile, then the whole pipeline)
+that fails if it takes longer than 180 s or if the two engines' outputs differ.
+
 ## Notes
 
 - Python 3.13 instead of the 3.12 in decision D1: the container pins the exact interpreter the suite was run on.
