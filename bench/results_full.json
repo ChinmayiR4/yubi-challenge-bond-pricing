@@ -1,0 +1,95 @@
+{
+  "mode": "full",
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 2,
+    "ram_gb": 7.8,
+    "os": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "seed": 20261206,
+    "threads_note": "single process; NumPy elementwise ops are single-threaded",
+    "bond_distribution": "Seeded random bond generator for property tests, parity tests and benchmarks. Distribution (stated in the benchmark report): issue date uniform over 2000-01-01 .. 2035-12-31 tenor uniform 1..360 months, maturity day uniform within its month frequency uniform over {1, 2, 4, 12} day count uniform over the five conventions coupon uniform 0..15% in whole basis points, 5% of bonds zero-coupon stub 25% long, 75% short; eom flag 80% on settlement uniform between issue and the day before maturity yield uniform -1%..15% in 0.01bp steps"
+  },
+  "sizes": {
+    "lat_ref": 20000,
+    "lat_float": 100000,
+    "lat_fast1": 20000,
+    "batches": [
+      1000,
+      100000,
+      1000000
+    ],
+    "naive": 100000,
+    "ref_loop": 10000,
+    "solver_ref": 2000,
+    "solver_fast": 1000000,
+    "repeats": 3
+  },
+  "latency_price_from_yield": {
+    "reference_decimal": {
+      "calls": 20000,
+      "p50_us": 127.83,
+      "p95_us": 567.71,
+      "p99_us": 970.96,
+      "mean_us": 187.69
+    },
+    "scalar_float_same_algorithm": {
+      "calls": 100000,
+      "p50_us": 58.03,
+      "p95_us": 400.29,
+      "p99_us": 693.9,
+      "mean_us": 107.92
+    },
+    "vectorized_batch_of_1": {
+      "calls": 20000,
+      "p50_us": 320.95,
+      "p95_us": 593.37,
+      "p99_us": 665.49,
+      "mean_us": 370.82
+    }
+  },
+  "batch_throughput_vectorized": {
+    "1000": {
+      "price_only_bonds_per_s": 168079,
+      "price_and_risk_bonds_per_s": 143414,
+      "price_and_risk_seconds": 0.007
+    },
+    "100000": {
+      "price_only_bonds_per_s": 416448,
+      "price_and_risk_bonds_per_s": 356616,
+      "price_and_risk_seconds": 0.2804
+    },
+    "1000000": {
+      "price_only_bonds_per_s": 449068,
+      "price_and_risk_bonds_per_s": 422247,
+      "price_and_risk_seconds": 2.3683
+    }
+  },
+  "speedup": {
+    "bonds": 100000,
+    "naive_python_float_loop_bonds_per_s": 5422,
+    "reference_decimal_loop_bonds_per_s": 5958,
+    "vectorized_bonds_per_s": 448764,
+    "speedup_vs_naive_float_loop": 82.8,
+    "speedup_vs_decimal_loop": 75.3
+  },
+  "solver": {
+    "reference_newton_brent": {
+      "bonds": 2000,
+      "mean_iterations": 6.54,
+      "max_iterations": 16,
+      "brent_fallback_rate": 0.0,
+      "max_round_trip_error": 2.9369e-47,
+      "bonds_per_s": 1060
+    },
+    "vectorized_safeguarded_newton": {
+      "bonds": 999998,
+      "mean_iterations": 5.42,
+      "max_iterations": 31,
+      "bisection_fallback_rate": 0.0,
+      "max_round_trip_error": 1.3120060593507787e-13,
+      "bonds_per_s": 178501
+    }
+  }
+}

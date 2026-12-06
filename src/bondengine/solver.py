@@ -28,10 +28,11 @@ def newton_then_brent(
 ) -> SolveResult[N]:
     zero = y0 - y0
     y = y0
-    for it in range(1, max_newton + 1):
+    used = 0
+    for used in range(1, max_newton + 1):
         gy, dg = g(y)
         if gy == zero:
-            return SolveResult(y, it, "newton")
+            return SolveResult(y, used, "newton")
         if dg == zero:
             break
         step = gy / dg
@@ -40,9 +41,9 @@ def newton_then_brent(
             break                     # Newton left the bracket: fall back
         y = y_new
         if abs(step) <= xtol:
-            return SolveResult(y, it, "newton")
+            return SolveResult(y, used, "newton")
     root, n = brent(lambda x: g(x)[0], lo, hi, xtol, eps, max_brent)
-    return SolveResult(root, max_newton + n, "brent")
+    return SolveResult(root, used + n, "brent")
 
 
 def brent(f: Callable[[N], N], a: N, b: N, xtol: N, eps: N, max_iter: int = 300) -> tuple[N, int]:
