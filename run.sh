@@ -3,6 +3,9 @@
 # Used as the container entrypoint and by `make run-local`.
 set -eu
 PY="${PY:-python}"
+cd "$(dirname "$0")"
+export PYTHONPATH="$(pwd)/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONHASHSEED=0
 mkdir -p out
 
 echo "== 1/4 test suite =="
