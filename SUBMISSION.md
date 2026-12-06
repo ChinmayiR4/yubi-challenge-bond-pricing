@@ -1,8 +1,8 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** Rishi Ragav Shanmuhanathan
-**Institution & Roll Identifier:** VIT-AP | ROLL_NUMBER
-**GitHub Repository Link:** REPO_URL
-**Target Commit Hash:** COMMIT_SHA
+**Candidate Name:** Chinmayi Rajani
+**Institution & Roll Identifier:** VIT-AP | 23BCE7222
+**GitHub Repository Link:** https://github.com/ChinmayiR4/yubi-challenge-bond-pricing
+**Target Commit Hash:** c0616de
 
 ## 1. Problem Definition
 Price fixed-coupon and zero-coupon bonds from term sheets, deterministically and fast: conventions, schedules, accrued interest, price ↔ yield and risk. "Price elasticity of demand" is undefined in the brief, so we define it (section 4).
